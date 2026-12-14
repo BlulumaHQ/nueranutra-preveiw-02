@@ -1,13 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HomeHero } from "@/components/HomeHero";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { fmt } from "@/i18n/dictionaries";
 
-import about5 from "@/assets/about-5.jpg";
-import heroSupplementPackaging from "@/assets/hero-supplement-packaging.jpg";
-import heroProductionMachinery from "@/assets/hero-production-machinery.jpg";
 import servicesHome1 from "@/assets/services-home-1.jpg";
 import servicesHome2 from "@/assets/services-home-2.jpg";
 import servicesHome3 from "@/assets/services-home-3.jpg";
@@ -20,11 +16,6 @@ import fda from "@/assets/certs/fda.png";
 import corCertified from "@/assets/cor-certified.png";
 import veganCertified from "@/assets/vegan-certified.png";
 
-const heroSlides = [
-  { src: heroSupplementPackaging, position: "object-center" },
-  { src: heroProductionMachinery, position: "object-center" },
-  { src: about5, position: "object-center" },
-];
 
 const serviceMeta = [
   { key: "turnkey", image: servicesHome3, path: "/our-services#turnkey-manufacturing" },
@@ -46,96 +37,12 @@ const certSizes = [
 const pathTypes = ["new-product", "product-assessment"];
 
 const Index = () => {
-  const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
   const { t, lp } = useLocale();
   const h = t.home;
 
-  const showNextHeroSlide = useCallback(() => {
-    setCurrentHeroSlide((current) => (current + 1) % heroSlides.length);
-  }, []);
-
-  const showPreviousHeroSlide = useCallback(() => {
-    setCurrentHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
-  }, []);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return undefined;
-
-    const timer = window.setInterval(showNextHeroSlide, 5500);
-    return () => window.clearInterval(timer);
-  }, [showNextHeroSlide]);
-
   return (
   <>
-    <section className="relative min-h-[85vh] flex items-end overflow-hidden">
-      <div className="absolute inset-0" aria-live="polite">
-        {heroSlides.map((slide, index) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt={index === currentHeroSlide ? h.slideAlts[index] : ""}
-            aria-hidden={index !== currentHeroSlide}
-            width={1536}
-            height={1024}
-            className={`absolute inset-0 h-full w-full object-cover ${slide.position} transition-opacity duration-1000 ease-in-out motion-reduce:transition-none ${
-              index === currentHeroSlide ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/25" />
-      </div>
-      <div className="container relative z-10 pb-24 pt-28 md:pb-24 md:pt-36">
-        <div className="max-w-3xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-secondary">{h.eyebrow}</p>
-          <h1 className="mb-5 max-w-3xl text-4xl font-bold leading-tight text-primary-foreground md:text-5xl lg:text-[3.5rem]">
-            {h.title}
-          </h1>
-          <div className="max-w-2xl space-y-3 text-sm leading-relaxed text-primary-foreground/80 md:text-base">
-            <p>{h.body1}</p>
-            <p>{h.body2}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button variant="hero" size="lg" asChild>
-              <Link to={lp("/contact-us?type=new-product")}>{h.ctaNew}</Link>
-            </Button>
-            <Button variant="heroOutline" size="lg" asChild>
-              <Link to={lp("/contact-us?type=product-assessment#inquiry")}>{h.ctaAssess}</Link>
-            </Button>
-          </div>
-          <p className="mt-8 border-l-2 border-secondary pl-4 text-sm font-semibold leading-relaxed text-primary-foreground">
-            {h.tagline1}<br />{h.tagline2}
-          </p>
-        </div>
-      </div>
-      <div className="absolute inset-x-0 bottom-5 z-20">
-        <div className="container flex items-center justify-between">
-          <div className="flex gap-2" role="tablist" aria-label={h.slidesLabel}>
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                onClick={() => setCurrentHeroSlide(index)}
-                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
-                  index === currentHeroSlide ? "w-8 bg-primary-foreground" : "w-2 bg-primary-foreground/50 hover:bg-primary-foreground/80"
-                }`}
-                role="tab"
-                aria-selected={index === currentHeroSlide}
-                aria-label={fmt(h.showSlide, { n: index + 1 })}
-              />
-            ))}
-          </div>
-          <div className="flex gap-2">
-            <Button type="button" variant="heroOutline" size="icon" onClick={showPreviousHeroSlide} aria-label={h.prevSlide} className="rounded-full border-primary-foreground/60 bg-primary/20">
-              <ChevronLeft />
-            </Button>
-            <Button type="button" variant="heroOutline" size="icon" onClick={showNextHeroSlide} aria-label={h.nextSlide} className="rounded-full border-primary-foreground/60 bg-primary/20">
-              <ChevronRight />
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <HomeHero />
 
     <section className="py-16 md:py-24">
       <div className="container grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
