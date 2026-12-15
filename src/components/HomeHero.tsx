@@ -9,14 +9,14 @@ import heroProductionMachinery from "@/assets/hero-production-machinery.jpg";
 import lab from "@/assets/lab.jpg";
 import heroSupplementPackaging from "@/assets/hero-supplement-packaging.jpg";
 
-// Sticky header is 64px (mobile) / 80px (md+).
+// Sticky header is 65px (mobile) / 81px (md+). Phone: header+120 · tablet portrait: 70svh · laptop: next section peeks 64px.
 const HERO_H =
-  "h-[max(520px,min(580px,calc(100svh-184px)))] md:h-[min(72svh,640px)] lg:h-[max(520px,min(80svh,750px,calc(100svh-180px)))]";
+  "h-[max(440px,min(560px,calc(100svh-185px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-145px)))]";
 
 // Solid brand panel: bottom sheet on mobile, left half on md+.
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 top-[30%] bg-primary md:inset-y-0 md:left-0 md:right-auto md:top-0 md:w-[54%] lg:w-[50%]">
+    <div className="absolute inset-x-0 bottom-0 top-[26%] bg-primary md:inset-y-0 md:left-0 md:right-auto md:top-0 md:w-[54%] lg:w-[50%]">
       <div className="pointer-events-none absolute -right-px top-0 hidden h-full w-24 translate-x-full bg-gradient-to-r from-primary to-transparent md:block" />
       <div className="relative flex h-full flex-col justify-center gap-4 px-5 pb-14 pt-6 md:gap-5 md:px-10 md:pb-16 lg:pl-[max(2.5rem,calc((100vw-1400px)/2+2rem))] lg:pr-14">
         {children}
@@ -35,7 +35,7 @@ function Copy({ eyebrow, title, body, main = false, primary, secondary }: {
     <Panel>
       <p data-hero-in className="text-xs font-semibold uppercase tracking-widest text-secondary md:text-sm">{eyebrow}</p>
       <H data-hero-title className="max-w-[620px] text-[28px] font-bold leading-tight text-primary-foreground md:text-4xl lg:text-[3.1rem] lg:leading-[1.08]">{title}</H>
-      <p data-hero-in className="max-w-[520px] text-sm leading-relaxed text-primary-foreground/85 md:text-base">{body}</p>
+      <p data-hero-in className="max-w-[520px] text-sm leading-relaxed text-primary-foreground/85 md:text-base max-md:[@media(max-height:720px)]:hidden">{body}</p>
       <div data-hero-in className="mt-2 flex flex-wrap gap-3">
         <Button variant="hero" size="lg" asChild><Link to={primary.to}>{primary.label}</Link></Button>
         <Button variant="heroOutline" size="lg" asChild className="max-sm:hidden"><Link to={secondary.to}>{secondary.label}</Link></Button>
@@ -59,7 +59,7 @@ export function HomeHero() {
             primary={{ to: lp("/contact-us?type=new-product"), label: h.ctaNew }}
             secondary={{ to: lp("/contact-us?type=product-assessment#inquiry"), label: h.ctaAssess }} />
           {/* right side of the designed slide: the brand promise, set large over the dot field */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[30%] items-center px-5 md:inset-y-0 md:left-[54%] md:right-0 md:h-full md:px-12 lg:left-1/2 lg:px-16">
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[26%] items-center px-5 md:inset-y-0 md:left-[54%] md:right-0 md:h-full md:px-12 lg:left-1/2 lg:px-16">
             <p data-hero-in className="border-l-2 border-secondary pl-4 text-lg font-semibold leading-snug text-primary-foreground md:pl-6 md:font-serif md:text-3xl md:leading-[1.25] lg:text-[2.6rem]">
               {h.tagline1}<br /><span className="text-secondary">{h.tagline2}</span>
             </p>
