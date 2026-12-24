@@ -18,6 +18,8 @@ export type HeroSlide = {
   canvas?: Canvas;
   // optional looping background video for a designed slide (muted, inline; poster only under reduced motion)
   video?: { src: string; poster?: string; position?: string; className?: string; overlay?: string };
+  photoClass?: string; // extra classes for a photo that should not fill the hero (e.g. right-aligned with a fade mask)
+  backdrop?: string; // colour behind such a photo
   content: ReactNode; // the slide's own eyebrow / headline / copy / buttons. Headline must carry data-hero-title.
 };
 
@@ -25,6 +27,8 @@ type Props = {
   slides: HeroSlide[];
   className?: string;
   overlay?: string; // tint over photos so text passes contrast
+  overlayClass?: string; // responsive tint (replaces overlay when set)
+  controlsClass?: string; // lines the slide controls up with the text column
   designedBg?: string;
   canvasColor?: string;
   accent?: string;
@@ -148,7 +152,7 @@ function DesignedBg({ mode, color, bg, active, video }: { mode: Canvas; color: s
 /* ---------- photo layer, split into strips for shutter/slice reveals ---------- */
 function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; dir: "v" | "h" }) {
   if (strips <= 1)
-    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" />;
+    return <img data-photo src={slide.src} alt={slide.alt ?? ""} className={`absolute inset-0 h-full w-full object-cover ${slide.photoClass ?? "object-[65%_center]"}`} />;
   return (
     <div className="absolute inset-0">
       {Array.from({ length: strips }).map((_, i) => (
@@ -180,7 +184,7 @@ function PhotoLayer({ slide, strips, dir }: { slide: HeroSlide; strips: number; 
 }
 
 export function HeroStage({
-  slides, className = "", overlay = "rgba(0,0,0,.5)", designedBg = "#111", canvasColor = "#fff",
+  slides, className = "", overlayClass, controlsClass = "mx-auto max-w-[1240px] px-5 md:px-10", overlay = "rgba(0,0,0,.5)", designedBg = "#111", canvasColor = "#fff",
   accent = "#fff", aside, intervalMs = 7000, track = "rgba(255,255,255,.35)",
 }: Props) {
   const [cur, setCur] = useState(0);
@@ -191,6 +195,7 @@ export function HeroStage({
   const bar = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const first = useRef(true);
+  const prev = useRef(-1); // slide being left: it must stay visible underneath while the next one reveals
 
   const go = useCallback((n: number) => setCur(((n % slides.length) + slides.length) % slides.length), [slides.length]);
 
@@ -203,7 +208,7 @@ export function HeroStage({
     if (!s) return;
     const still = reduceMotion();
     const ctx = gsap.context(() => {
-      layers.current.forEach((l, i) => l && gsap.set(l, { zIndex: i === cur ? 2 : 1 }));
+      layers.current.forEach((l, i) => l && gsap.set(l, { zIndex: i === cur ? 2 : 1, autoAlpha: i === cur || i === prev.current ? 1 : 0 }));
       texts.current.forEach((t, i) => t && gsap.set(t, { autoAlpha: i === cur ? 1 : 0 }));
       if (still) { gsap.set(el, { autoAlpha: 1, clipPath: "none" }); return; }
       const tl = gsap.timeline({
@@ -249,7 +254,7 @@ export function HeroStage({
       gsap.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: intervalMs / 1000, ease: "none" });
       timer.current = setTimeout(() => go(cur + 1), intervalMs);
     }
-    return () => { if (timer.current) clearTimeout(timer.current); ctx.revert(); };
+    return () => { if (timer.current) clearTimeout(timer.current); prev.current = cur; ctx.revert(); };
   }, [cur, slides, intervalMs, go]);
 
   // gentle mouse parallax on the text layer (desktop only)
@@ -275,8 +280,9 @@ export function HeroStage({
             <DesignedBg mode={s.canvas ?? "none"} color={canvasColor} bg={designedBg} active={i === cur} video={s.video} />
           ) : (
             <>
+              {s.backdrop && <div className="absolute inset-0" style={{ background: s.backdrop }} />}
               <PhotoLayer slide={s} strips={s.reveal === "shutters" ? 8 : s.reveal === "slices" ? 6 : 1} dir={s.reveal === "slices" ? "h" : "v"} />
-              <div className="pointer-events-none absolute inset-0" style={{ background: overlay }} />
+              <div className={`pointer-events-none absolute inset-0 ${overlayClass ?? ""}`} style={overlayClass ? undefined : { background: overlay }} />
             </>
           )}
         </div>
@@ -289,7 +295,7 @@ export function HeroStage({
         ))}
       </div>
       {aside && <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block">{aside}</div>}
-      <div className="absolute inset-x-0 bottom-4 z-30 mx-auto flex max-w-[1240px] items-center gap-2 px-5 md:px-10">
+      <div className={`absolute inset-x-0 bottom-4 z-30 flex items-center gap-2 ${controlsClass}`}>
         {slides.map((_, i) => (
           <button key={i} type="button" aria-label={`Slide ${i + 1}`} aria-current={i === cur} onClick={() => go(i)} className="flex h-11 w-11 items-center">
             <span className="relative block h-[3px] w-full overflow-hidden" style={{ background: track }}>

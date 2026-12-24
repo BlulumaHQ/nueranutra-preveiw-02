@@ -346,8 +346,9 @@ const en = {
   },
   heroStage: {
     slide1Kicker: "Richmond, BC · GMP-certified since 2008",
+    photoAlts: ["Capsules on the sorting line at NuEra", "NuEra warehouse in Richmond, BC", "Laboratory testing of supplement samples", "Blank supplement bottles and pouches ready for custom labels"],
     slides: [
-      { eyebrow: "01 · On the production floor", title: "30,000 sq. ft. of controlled production.", body: "Capsules, tablets and powders made under documented SOPs, from first batch to commercial runs.", cta1: "Our Services", cta2: "About Our Facility" },
+      { eyebrow: "01 · Our Richmond facility", title: "30,000 sq. ft. of controlled production.", body: "Capsules, tablets and powders made under documented SOPs, from first batch to commercial runs.", cta1: "Our Services", cta2: "About Our Facility" },
       { eyebrow: "02 · Quality control", title: "Verified, not assumed.", body: "Incoming identity testing, blend-uniformity checks and stability programs built into every product.", cta1: "Request a Product Assessment", cta2: "See Our Services" },
       { eyebrow: "03 · For brand owners", title: "Your formula. Your label. Your reputation.", body: "From formulation and packaging to NPN guidance — one partner, audit-ready records.", cta1: "Start a New Product", cta2: "Request a Quote" },
     ],
