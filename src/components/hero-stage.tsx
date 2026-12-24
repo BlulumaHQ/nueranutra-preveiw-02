@@ -195,6 +195,7 @@ export function HeroStage({
   const bar = useRef<HTMLSpanElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const first = useRef(true);
+  const prev = useRef(-1); // slide being left: it must stay visible underneath while the next one reveals
 
   const go = useCallback((n: number) => setCur(((n % slides.length) + slides.length) % slides.length), [slides.length]);
 
@@ -207,7 +208,7 @@ export function HeroStage({
     if (!s) return;
     const still = reduceMotion();
     const ctx = gsap.context(() => {
-      layers.current.forEach((l, i) => l && gsap.set(l, { zIndex: i === cur ? 2 : 1 }));
+      layers.current.forEach((l, i) => l && gsap.set(l, { zIndex: i === cur ? 2 : 1, autoAlpha: i === cur || i === prev.current ? 1 : 0 }));
       texts.current.forEach((t, i) => t && gsap.set(t, { autoAlpha: i === cur ? 1 : 0 }));
       if (still) { gsap.set(el, { autoAlpha: 1, clipPath: "none" }); return; }
       const tl = gsap.timeline({
@@ -253,7 +254,7 @@ export function HeroStage({
       gsap.fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: intervalMs / 1000, ease: "none" });
       timer.current = setTimeout(() => go(cur + 1), intervalMs);
     }
-    return () => { if (timer.current) clearTimeout(timer.current); ctx.revert(); };
+    return () => { if (timer.current) clearTimeout(timer.current); prev.current = cur; ctx.revert(); };
   }, [cur, slides, intervalMs, go]);
 
   // gentle mouse parallax on the text layer (desktop only)
