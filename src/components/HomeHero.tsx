@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { HeroStage, type HeroSlide } from "@/components/hero-stage";
 import { useLocale } from "@/i18n/LocaleProvider";
 
-// Real photos of NuEra's own equipment (from the client's original website). Do not swap in AI-made machines.
+// One proof per slide: product, warehouse size, testing, ready-to-label bottles.
+// Machines must be NuEra's own (photos from the client's original site), never AI-made ones.
 import sortingLine from "@/assets/nuera-capsule-sorting-line.webp";
-import fillingMachine from "@/assets/nuera-capsule-filling-machine.webp";
-import controlPanel from "@/assets/nuera-production-control-panel.webp";
-import bottleFilling from "@/assets/nuera-supplement-bottle-filling.webp";
+import warehouse from "@/assets/nuera-richmond-warehouse.webp";
+import labTesting from "@/assets/nuera-lab-testing.webp";
+import blankBottles from "@/assets/hero-supplement-packaging.jpg";
 
 // Sticky header is 65px (mobile) / 81px (md+). Phone: header+120 · tablet portrait: 70svh · laptop: next section peeks 64px.
 const HERO_H =
@@ -72,20 +73,20 @@ export function HomeHero() {
         secondary={{ to: lp("/contact-us?type=product-assessment#inquiry"), label: h.ctaAssess }} />,
     },
     {
-      kind: "photo", src: fillingMachine, alt: s.photoAlts[1], reveal: "zoom", textFx: "blur", backdrop: GREEN,
-      photoClass: `${PHOTO} md:w-[66%] object-[45%_center]`,
+      kind: "photo", src: warehouse, alt: s.photoAlts[1], reveal: "zoom", textFx: "blur", backdrop: GREEN,
+      photoClass: "max-md:!h-[66%] max-md:[mask-image:linear-gradient(180deg,#000_62%,transparent_100%)] object-[35%_40%] md:left-auto md:right-0 md:w-[70%] lg:w-[60%] md:object-[center_45%] md:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_9%,#000_22%)]",
       content: <Copy eyebrow={p1.eyebrow} title={p1.title} body={p1.body}
         primary={{ to: lp("/our-services"), label: p1.cta1 }} secondary={{ to: lp("/about-us"), label: p1.cta2 }} />,
     },
     {
-      kind: "photo", src: controlPanel, alt: s.photoAlts[2], reveal: "circle", textFx: "lines", backdrop: GREEN,
-      photoClass: `${PHOTO} md:w-[66%] object-[60%_center]`,
+      kind: "photo", src: labTesting, alt: s.photoAlts[2], reveal: "circle", textFx: "lines", backdrop: GREEN,
+      photoClass: `${PHOTO} md:w-[56%] object-[60%_30%] md:object-[center_30%]`,
       content: <Copy eyebrow={p2.eyebrow} title={p2.title} body={p2.body}
         primary={{ to: lp("/contact-us?type=product-assessment#inquiry"), label: p2.cta1 }} secondary={{ to: lp("/our-services"), label: p2.cta2 }} />,
     },
     {
-      kind: "photo", src: bottleFilling, alt: s.photoAlts[3], reveal: "diagonal", textFx: "chars", backdrop: GREEN,
-      photoClass: `${PHOTO} md:w-[56%] lg:w-[50%] object-[center_40%]`,
+      kind: "photo", src: blankBottles, alt: s.photoAlts[3], reveal: "diagonal", textFx: "chars", backdrop: GREEN,
+      photoClass: "max-md:!h-[66%] max-md:[mask-image:linear-gradient(180deg,#000_62%,transparent_100%)] object-[80%_center] md:object-[center_72%]",
       content: <Copy eyebrow={p3.eyebrow} title={p3.title} body={p3.body}
         primary={{ to: lp("/contact-us?type=new-product"), label: p3.cta1 }} secondary={{ to: lp("/contact-us?type=manufacturing"), label: p3.cta2 }} />,
     },
