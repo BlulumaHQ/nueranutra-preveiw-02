@@ -346,6 +346,7 @@ const en = {
   },
   heroStage: {
     slide1Kicker: "Richmond, BC · GMP-certified since 2008",
+    slide1Alt: "Green supplement tablets moving along a production conveyor",
     slides: [
       { eyebrow: "01 · On the production floor", title: "30,000 sq. ft. of controlled production.", body: "Capsules, tablets and powders made under documented SOPs, from first batch to commercial runs.", cta1: "Our Services", cta2: "About Our Facility" },
       { eyebrow: "02 · Quality control", title: "Verified, not assumed.", body: "Incoming identity testing, blend-uniformity checks and stability programs built into every product.", cta1: "Request a Product Assessment", cta2: "See Our Services" },
