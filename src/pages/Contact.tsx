@@ -55,9 +55,9 @@ const developmentStages = [
 ];
 
 const NETLIFY_FORM_NAME = "contact-inquiry";
-// Emails every inquiry to Sony (n8n "NuEra 網站表單 → 寄給 Sony") until NuEra has its own Resend account.
-// Netlify Forms still keeps a copy.
-const NOTIFY_URL = "https://n8n-production-69d1bdd4.up.railway.app/webhook/nuera-inquiry";
+// Emails every inquiry to Sony through Resend (Supabase edge function "nuera-contact" in bluluma-central-cms)
+// until NuEra has its own Resend account. Netlify Forms still keeps a copy.
+const NOTIFY_URL = "https://uzdjwpkgldzhnoxjeyrw.supabase.co/functions/v1/nuera-contact";
 
 const fieldClass =
   "w-full rounded-md border border-input bg-background px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
